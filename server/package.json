@@ -1,0 +1,36 @@
+{
+  "name": "devmatch-server",
+  "version": "1.0.0",
+  "description": "DevMatch Backend - AI-Powered Project Collaboration & Hackathon Hub API",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js",
+    "lint": "eslint src/",
+    "format": "prettier --write src/"
+  },
+  "keywords": ["mern", "hackathon", "ai", "collaboration", "socket.io"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.600.0",
+    "@aws-sdk/s3-request-presigner": "^3.600.0",
+    "@clerk/express": "^1.0.0",
+    "@google/generative-ai": "^0.21.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^8.0.0",
+    "joi": "^17.13.3",
+    "mongoose": "^8.7.0",
+    "morgan": "^1.10.0",
+    "socket.io": "^4.8.0",
+    "svix": "^1.36.0",
+    "winston": "^3.14.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}

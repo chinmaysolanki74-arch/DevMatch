@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <!-- Background Circle -->
+  <circle cx="100" cy="100" r="90" fill="url(#gradient)" opacity="0.1"/>
+
+  <!-- Code Bracket Left -->
+  <path d="M60 70 L40 100 L60 130" stroke="url(#gradient)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Code Bracket Right -->
+  <path d="M140 70 L160 100 L140 130" stroke="url(#gradient)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Connection Nodes -->
+  <circle cx="85" cy="85" r="8" fill="url(#gradient)"/>
+  <circle cx="115" cy="85" r="8" fill="url(#gradient)"/>
+  <circle cx="100" cy="115" r="8" fill="url(#gradient)"/>
+
+  <!-- Connection Lines -->
+  <line x1="85" y1="85" x2="115" y2="85" stroke="url(#gradient)" stroke-width="3" stroke-linecap="round"/>
+  <line x1="85" y1="85" x2="100" y2="115" stroke="url(#gradient)" stroke-width="3" stroke-linecap="round"/>
+  <line x1="115" y1="85" x2="100" y2="115" stroke="url(#gradient)" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- AI Sparkle -->
+  <path d="M155 45 L158 55 L168 58 L158 61 L155 71 L152 61 L142 58 L152 55 Z" fill="url(#gradient)"/>
+
+  <defs>
+    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+</svg>
