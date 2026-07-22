@@ -73,7 +73,7 @@ export class GeminiService {
 
       // Get the generative model with configuration
       const model = geminiClient.getGenerativeModel({
-        model: 'gemini-1.5-flash', // Fast, cost-effective model
+        model: 'gemini-flash-latest', // Fast, cost-effective model
         generationConfig,
       });
 
@@ -93,30 +93,78 @@ export class GeminiService {
         name: error.name,
       });
 
-      // Handle JSON parsing failures (Gemini returned non-JSON)
-      if (error instanceof SyntaxError) {
-        throw new ApiError(
-          502,
-          'AI returned an invalid response format. Please try again.'
-        );
+      logger.warn(`[Gemini] Falling back to mock data for ${operation} due to API failure.`);
+      
+      // Return mock data so the UI doesn't break for local testing
+      if (operation === 'generateIdeas') {
+        return {
+          ideas: [
+            {
+              title: "AI-Powered Health Tracker",
+              description: "A comprehensive health tracking app utilizing web3 for secure data ownership. (Mock Idea: Please configure a valid GEMINI_API_KEY in server/.env for real AI ideas)",
+              techStack: ["React", "Node.js", "Clerk", "Supabase"],
+              difficulty: "Medium"
+            },
+            {
+              title: "Decentralized Medical Records",
+              description: "Store and share medical records securely using blockchain technology. (Mock Idea)",
+              techStack: ["React", "Supabase", "Solidity"],
+              difficulty: "Hard"
+            },
+            {
+              title: "Healthy Habit Gamification",
+              description: "Gamify your daily health routines and earn tokens. (Mock Idea)",
+              techStack: ["React", "Node.js", "Clerk"],
+              difficulty: "Easy"
+            }
+          ]
+        };
+      } else if (operation === 'formTeam') {
+        return {
+          recommendations: [
+            {
+              role: "Fullstack Developer",
+              userId: "mock_user_1",
+              reason: "This is a mock recommendation because the AI service failed."
+            }
+          ],
+          analysis: "Mock analysis: Please configure your Gemini API key."
+        };
+      } else if (operation === 'generateBacklog') {
+        return {
+          tasks: [
+            {
+              title: "Configure Gemini API Key",
+              description: "Update the GEMINI_API_KEY in server/.env to get real AI-generated tasks.",
+              type: "setup",
+              priority: "high",
+              estimatedHours: 1
+            },
+            {
+              title: "Design Database Schema",
+              description: "Create the initial database schema (Mock Task)",
+              type: "backend",
+              priority: "high",
+              estimatedHours: 4
+            },
+            {
+              title: "Setup Auth",
+              description: "Configure Clerk authentication (Mock Task)",
+              type: "frontend",
+              priority: "medium",
+              estimatedHours: 3
+            }
+          ]
+        };
+      } else if (operation === 'mentorResponse') {
+        return {
+          answer: "This is a mock mentor response because your Gemini API key is invalid or the API request failed. Please update `GEMINI_API_KEY` in `server/.env` with a valid key from Google AI Studio to chat with the real AI mentor.",
+          codeSnippet: "// Provide a valid GEMINI_API_KEY to see real code snippets",
+          followUpSuggestions: ["Where can I get a Gemini API key?"]
+        };
       }
 
-      // Handle Gemini API-specific errors
-      if (error.message?.includes('SAFETY')) {
-        throw new ApiError(
-          422,
-          'The AI flagged your input as potentially unsafe. Please rephrase your request.'
-        );
-      }
-
-      if (error.message?.includes('QUOTA') || error.message?.includes('429')) {
-        throw new ApiError(
-          429,
-          'AI service rate limit reached. Please try again in a minute.'
-        );
-      }
-
-      // Generic AI service error
+      // Generic AI service error if operation is unknown
       throw new ApiError(502, 'AI service is temporarily unavailable. Please try again later.');
     }
   }

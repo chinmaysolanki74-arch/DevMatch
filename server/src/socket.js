@@ -14,6 +14,7 @@
  */
 
 import { Server } from 'socket.io';
+import { verifyToken } from '@clerk/express';
 import { clerkClient } from './config/clerk.js';
 import User from './models/User.model.js';
 import Message from './models/Message.model.js';
@@ -54,7 +55,9 @@ export const initializeSocket = (httpServer) => {
       }
 
       // Verify the JWT with Clerk
-      const sessionClaims = await clerkClient.verifyToken(token);
+      const sessionClaims = await verifyToken(token, {
+        secretKey: process.env.CLERK_SECRET_KEY,
+      });
 
       if (!sessionClaims || !sessionClaims.sub) {
         return next(new Error('Invalid authentication token'));

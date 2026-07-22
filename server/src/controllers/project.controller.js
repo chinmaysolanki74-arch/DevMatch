@@ -18,12 +18,14 @@ import { asyncHandler } from '../utils/asyncHandler.js';
  * Populates owner and members with basic info.
  */
 export const getProjects = asyncHandler(async (req, res) => {
+  console.log(`[DEBUG] getProjects called by user: ${req.user._id} (Clerk: ${req.user.clerkId})`);
   const projects = await Project.find({ members: req.user._id })
     .populate('owner', 'name avatar')
     .populate('members', 'name avatar')
     .sort({ updatedAt: -1 })
     .lean();
-
+  
+  console.log(`[DEBUG] Found ${projects.length} projects for user ${req.user._id}`);
   res.status(200).json(new ApiResponse(200, projects));
 });
 

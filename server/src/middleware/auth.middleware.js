@@ -10,6 +10,7 @@
  *   router.get('/project/:id', requireAuth, requireProjectMember, controller);
  */
 
+import { verifyToken } from '@clerk/express';
 import { clerkClient } from '../config/clerk.js';
 import User from '../models/User.model.js';
 import Project from '../models/Project.model.js';
@@ -32,19 +33,33 @@ export const requireAuth = asyncHandler(async (req, res, next) => {
 
   try {
     // Verify the JWT with Clerk's backend SDK
-    const sessionClaims = await clerkClient.verifyToken(token);
+    const sessionClaims = await verifyToken(token, {
+      secretKey: process.env.CLERK_SECRET_KEY,
+    });
 
     if (!sessionClaims || !sessionClaims.sub) {
       throw ApiError.unauthorized('Invalid session token');
     }
 
     // Find the corresponding user in our database
-    const user = await User.findOne({ clerkId: sessionClaims.sub });
+    let user = await User.findOne({ clerkId: sessionClaims.sub });
 
     if (!user) {
-      throw ApiError.unauthorized(
-        'User profile not found. Please complete the signup process.'
-      );
+      try {
+        // Fallback: Lazy creation for local development when webhooks are missed
+        const clerkUser = await clerkClient.users.getUser(sessionClaims.sub);
+        
+        user = await User.create({
+          clerkId: clerkUser.id,
+          email: clerkUser.emailAddresses?.[0]?.emailAddress || '',
+          name: `${clerkUser.firstName || ''} ${clerkUser.lastName || ''}`.trim() || 'User',
+          avatar: clerkUser.imageUrl || '',
+        });
+      } catch (err) {
+        throw ApiError.unauthorized(
+          'User profile not found. Please complete the signup process.'
+        );
+      }
     }
 
     // Attach user data to request for downstream middleware/controllers
@@ -52,6 +67,7 @@ export const requireAuth = asyncHandler(async (req, res, next) => {
     req.clerkUserId = sessionClaims.sub;
     next();
   } catch (error) {
+    console.error('[Clerk Verification Error]:', error);
     // If it's already an ApiError, rethrow it
     if (error instanceof ApiError) throw error;
 

@@ -40,10 +40,10 @@ const envSchema = Joi.object({
   GEMINI_API_KEY: Joi.string().required().description('Google Gemini API key'),
 
   // AWS S3
-  AWS_ACCESS_KEY_ID: Joi.string().required().description('AWS IAM access key'),
-  AWS_SECRET_ACCESS_KEY: Joi.string().required().description('AWS IAM secret key'),
+  AWS_ACCESS_KEY_ID: Joi.string().optional().allow('').description('AWS IAM access key'),
+  AWS_SECRET_ACCESS_KEY: Joi.string().optional().allow('').description('AWS IAM secret key'),
   AWS_REGION: Joi.string().default('us-east-1').description('AWS region'),
-  AWS_S3_BUCKET: Joi.string().required().description('S3 bucket name'),
+  AWS_S3_BUCKET: Joi.string().optional().allow('').description('S3 bucket name'),
 
   // Client
   CLIENT_URL: Joi.string()

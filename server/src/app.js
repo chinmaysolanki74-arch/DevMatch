@@ -59,6 +59,10 @@ app.use('/api', generalRateLimiter);
 // ─── 6. API Routes ───────────────────────────────────────────────────
 app.use('/api', routes);
 
+// ─── Static Uploads ──────────────────────────────────────────────────
+import path from 'path';
+app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
+
 // ─── Health Check Endpoint ───────────────────────────────────────────
 // Used by load balancers and monitoring to verify server is responsive
 app.get('/health', (req, res) => {
